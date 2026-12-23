@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | BudgetTracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="{{ url_for('dashboard.index') }}" class="brand">
+            <span class="brand-icon">✿</span>
+            <span>BudgetTracker</span>
+        </a>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-label">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="{{ url_for('dashboard.index') }}"
+                   class="nav-link active">
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="{{ url_for('budgets.settings') }}"
+                   class="nav-link">
+                    <span class="nav-icon">◷</span>
+                    <span>My Budgets</span>
+                </a>
+
+                <a href="{{ url_for('expenses.index') }}"
+                   class="nav-link">
+                    <span class="nav-icon">↗</span>
+                    <span>Expenses</span>
+                </a>
+
+                <a href="#categories" class="nav-link">
+                    <span class="nav-icon">▤</span>
+                    <span>Categories</span>
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-tip">
+            <div class="tip-icon">✦</div>
+            <strong>Small steps matter</strong>
+            <p>Every peso you save brings you closer to your goals.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile-avatar">
+                {{ user.username[0]|upper }}
+            </div>
+
+            <div class="profile-info">
+                <strong>{{ user.username }}</strong>
+                <small>Personal Account</small>
+            </div>
+
+            <form action="{{ url_for('auth.logout') }}" method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit"
+                        class="logout-button"
+                        title="Log out"
+                        aria-label="Log out">
+                    ↗
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div class="page-heading">
+                <p class="date-label">YOUR PERSONAL FINANCE SPACE</p>
+                <h1>Dashboard <span>✦</span></h1>
+                <p class="page-subtitle">
+                    Here's an overview of your money today.
+                </p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="welcome-user">
+                    <span class="online-dot"></span>
+                    <span>Hello, {{ user.username }}!</span>
+                </div>
+
+                <a href="{{ url_for('expenses.add') }}"
+                   class="primary-button">
+                    <span>＋</span> Add expense
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+
+            <div class="banner-content">
+
+                <div class="banner-label">
+                    <span>✦</span> YOUR FINANCIAL JOURNEY
+                </div>
+
+                <h2>
+                    Make your money<br>
+                    work for you.
+                </h2>
+
+                <p>
+                    Stay mindful of your spending, build better habits,
+                    and celebrate every peso you save.
+                </p>
+
+                <a href="{{ url_for('budgets.settings') }}"
+                   class="banner-link">
+                    Manage your budgets <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="banner-art" aria-hidden="true">
+                <div class="banner-circle circle-one"></div>
+                <div class="banner-circle circle-two"></div>
+                <div class="banner-illustration">🌷</div>
+                <div class="banner-sparkle sparkle-one">✦</div>
+                <div class="banner-sparkle sparkle-two">✧</div>
+            </div>
+
+        </section>
+
+
+        <!-- Budget Overview -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">YOUR MONEY AT A GLANCE</p>
+                    <h2>Budget overview</h2>
+                    <p class="section-description">
+                        Keep track of your spending and remaining balance.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('budgets.settings') }}"
+                   class="text-link">
+                    Edit budgets <span>→</span>
+                </a>
+
+            </div>
+
+
+            <div class="budget-grid">
+
+                <!-- Monthly Budget -->
+                <article class="budget-card monthly-card">
+
+                    <div class="budget-card-header">
+
+                        <div class="card-icon monthly-icon">📅</div>
+
+                        <span class="period-label">MONTHLY</span>
+
+                    </div>
+
+                    <p class="card-description">Monthly budget</p>
+
+                    <h3>
+                        ₱{{ "{:,.2f}".format(user.monthly_budget) }}
+                    </h3>
+
+                    <div class="card-details">
+
+                        <div>
+                            <small>Spent</small>
+                            <strong>
+                                ₱{{ "{:,.2f}".format(monthly_spent) }}
+                            </strong>
+                        </div>
+
+                        <div class="details-right">
+                            <small>Remaining</small>
+                            <strong class="remaining-text">
+                                ₱{{ "{:,.2f}".format(monthly_remaining) }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="budget-progress-section">
+
+                        <div class="progress-labels">
+                            <small>Budget used</small>
+                            <strong>
+                                {{ "%.1f"|format(monthly_progress) }}%
+                            </strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill monthly-progress"
+                                 data-progress="{{ monthly_progress }}">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {% if monthly_remaining < 0 %}
+                        <p class="budget-warning">
+                            <span>!</span>
+                            You've exceeded your monthly budget.
+                        </p>
+                    {% endif %}
+
+                </article>
+
+
+                <!-- Weekly Budget -->
+                <article class="budget-card weekly-card">
+
+                    <div class="budget-card-header">
+
+                        <div class="card-icon weekly-icon">🌈</div>
+
+                        <span class="period-label">WEEKLY</span>
+
+                    </div>
+
+                    <p class="card-description">Weekly budget</p>
+
+                    <h3>
+                        ₱{{ "{:,.2f}".format(user.weekly_budget) }}
+                    </h3>
+
+                    <div class="card-details">
+
+                        <div>
+                            <small>Spent</small>
+                            <strong>
+                                ₱{{ "{:,.2f}".format(weekly_spent) }}
+                            </strong>
+                        </div>
+
+                        <div class="details-right">
+                            <small>Remaining</small>
+                            <strong class="remaining-text">
+                                ₱{{ "{:,.2f}".format(weekly_remaining) }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="budget-progress-section">
+
+                        <div class="progress-labels">
+                            <small>Budget used</small>
+                            <strong>
+                                {{ "%.1f"|format(weekly_progress) }}%
+                            </strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill weekly-progress"
+                                 data-progress="{{ weekly_progress }}">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {% if weekly_remaining < 0 %}
+                        <p class="budget-warning">
+                            <span>!</span>
+                            You've exceeded your weekly budget.
+                        </p>
+                    {% endif %}
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Financial Activity -->
+        <div class="activity-grid">
+
+            <!-- Recent Expenses -->
+            <section id="expenses" class="dashboard-section activity-panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">YOUR FINANCIAL ACTIVITY</p>
+                        <h2>Recent expenses</h2>
+                    </div>
+
+                    <a href="{{ url_for('expenses.index') }}"
+                       class="text-link">
+                        View all <span>→</span>
+                    </a>
+
+                </div>
+
+
+                {% if recent_expenses %}
+
+                    <div class="recent-expenses-list">
+
+                        {% for expense in recent_expenses %}
+
+                            <div class="recent-expense-item">
+
+                                <div class="recent-expense-icon">
+
+                                    {% if expense.category == "Food" %}
+                                        🍜
+                                    {% elif expense.category == "Transportation" %}
+                                        🚗
+                                    {% elif expense.category == "Shopping" %}
+                                        🛍️
+                                    {% elif expense.category == "Bills" %}
+                                        🧾
+                                    {% elif expense.category == "Entertainment" %}
+                                        🎬
+                                    {% elif expense.category == "Health" %}
+                                        💊
+                                    {% elif expense.category == "Education" %}
+                                        📚
+                                    {% else %}
+                                        🌷
+                                    {% endif %}
+
+                                </div>
+
+                                <div class="recent-expense-info">
+
+                                    <strong>
+                                        {{ expense.description or expense.category }}
+                                    </strong>
+
+                                    <small>
+                                        {{ expense.category }}
+                                        <span>·</span>
+                                        {{ expense.expense_date.strftime('%b %d, %Y') }}
+                                    </small>
+
+                                </div>
+
+                                <strong class="recent-expense-amount">
+                                    -₱{{ "{:,.2f}".format(expense.amount) }}
+                                </strong>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">🧾</div>
+
+                        <h3>No expenses yet</h3>
+
+                        <p>
+                            Your expenses will appear here once you
+                            start tracking them.
+                        </p>
+
+                        <a href="{{ url_for('expenses.add') }}"
+                           class="empty-state-link">
+                            ＋ Add your first expense
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- Spending Categories -->
+            <section id="categories"
+                     class="dashboard-section activity-panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">UNDERSTAND YOUR SPENDING</p>
+                        <h2>Categories</h2>
+                    </div>
+
+                </div>
+
+
+                {% if category_breakdown %}
+
+                    <div class="category-list">
+
+                        {% for category, total, percentage in category_breakdown %}
+
+                            <div class="category-item">
+
+                                <div class="category-item-info">
+
+                                    <strong>{{ category }}</strong>
+
+                                    <span>
+                                        ₱{{ "{:,.2f}".format(total) }}
+                                    </span>
+
+                                </div>
+
+                                <div class="category-progress-track">
+
+                                    <div class="category-progress-fill"
+                                         data-progress="{{ percentage }}">
+                                    </div>
+
+                                </div>
+
+                                <small class="category-percentage">
+                                    {{ "%.1f"|format(percentage) }}% of spending
+                                </small>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state category-empty">
+
+                        <div class="empty-icon">🎨</div>
+
+                        <h3>Your categories are waiting</h3>
+
+                        <p>
+                            Add expenses to see where your money goes.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <span>✿</span>
+            Made with care for your financial goals.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Progress Bar Animation -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const progressBars = document.querySelectorAll("[data-progress]");
+
+        progressBars.forEach(function (bar) {
+
+            const percentage = Number(bar.dataset.progress);
+
+            const safePercentage = Math.min(
+                Math.max(percentage || 0, 0),
+                100
+            );
+
+            requestAnimationFrame(function () {
+                bar.style.width = safePercentage + "%";
+            });
+
+        });
+
+    });
+</script>
+
+</body>
+</html>

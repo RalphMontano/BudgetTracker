@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Expense | BudgetTracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/expenses.css') }}">
+</head>
+
+<body>
+
+    <main class="expense-container">
+
+        <!-- Back Navigation -->
+        <a href="{{ url_for('dashboard.index') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <section class="expense-card">
+
+            <!-- Form Heading -->
+            <div class="expense-heading">
+
+                <span class="expense-icon">✿</span>
+
+                <p class="expense-eyebrow">
+                    YOUR MONEY, YOUR CONTROL
+                </p>
+
+                <h1>Add an Expense</h1>
+
+                <p>
+                    Every little expense matters.
+                    Keep your spending organized.
+                </p>
+
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="expense-messages">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Expense Form -->
+            <form method="POST" class="expense-form">
+
+                <!-- CSRF Security Token -->
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <!-- Amount -->
+                <div class="form-group">
+
+                    <label for="amount">
+                        Amount Spent
+                    </label>
+
+                    <div class="amount-input">
+                        <span>₱</span>
+
+                        <input
+                            type="number"
+                            id="amount"
+                            name="amount"
+                            min="0.01"
+                            max="99999999.99"
+                            step="0.01"
+                            placeholder="0.00"
+                            required
+                        >
+                    </div>
+
+                    <small class="field-hint">
+                        Enter the total amount you spent.
+                    </small>
+
+                </div>
+
+                <!-- Category -->
+                <div class="form-group">
+
+                    <label for="category">
+                        Category
+                    </label>
+
+                    <select id="category" name="category" required>
+
+                        <option value="">
+                            Choose a category
+                        </option>
+
+                        {% for category in categories %}
+                            <option value="{{ category }}">
+                                {{ category }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+
+                    <label for="description">
+                        Description
+                        <span class="optional">(Optional)</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="description"
+                        name="description"
+                        maxlength="255"
+                        placeholder="e.g. Lunch, groceries, transportation"
+                    >
+
+                </div>
+
+                <!-- Expense Date -->
+                <div class="form-group">
+
+                    <label for="expense_date">
+                        Expense Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="expense_date"
+                        name="expense_date"
+                        value="{{ today }}"
+                        required
+                    >
+
+                </div>
+
+                <!-- Form Actions -->
+                <div class="expense-form-actions">
+
+                    <button type="submit" class="save-expense-button">
+                        Save Expense →
+                    </button>
+
+                    <a href="{{ url_for('expenses.index') }}"
+                       class="cancel-link">
+                        Cancel and View Expenses
+                    </a>
+
+                </div>
+
+            </form>
+
+            <!-- Helpful Note -->
+            <div class="expense-form-note">
+                <span>🌷</span>
+                <p>
+                    Small steps today can help you build
+                    better financial habits tomorrow.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

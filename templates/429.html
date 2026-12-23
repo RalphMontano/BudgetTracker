@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Too Many Requests | BudgetTracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/error.css') }}">
+</head>
+
+<body>
+
+    <main class="error-container">
+
+        <section class="error-card">
+
+            <div class="error-icon">⏳</div>
+
+            <p class="error-label">BUDGETTRACKER SECURITY</p>
+
+            <h1>Slow down a little!</h1>
+
+            <div class="error-code">429</div>
+
+            <p class="error-message">
+                You've made too many login attempts.
+                Please wait a minute before trying again.
+            </p>
+
+            <a href="{{ url_for('auth.login') }}" class="error-button">
+                Back to Login
+            </a>
+
+            <p class="error-footer">
+                Your account security matters to us. ♡
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

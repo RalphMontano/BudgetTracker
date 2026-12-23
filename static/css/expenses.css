@@ -1,0 +1,587 @@
+
+/* =========================
+   EXPENSE PAGES
+========================= */
+
+.expense-container,
+.expense-list-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 24px;
+}
+
+.back-link,
+.back-dashboard-link {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #89899B;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover,
+.back-dashboard-link:hover {
+    color: #9273E8;
+}
+
+/* =========================
+   ADD AND EDIT EXPENSE
+========================= */
+
+.expense-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 42px;
+    background: #FFFFFF;
+    border: 1px solid #EEEEF4;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(70, 55, 110, 0.06);
+}
+
+.expense-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.expense-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 15px;
+    border-radius: 18px;
+    background: #F0EBFF;
+    color: #9178DC;
+    font-size: 30px;
+}
+
+.expense-eyebrow {
+    color: #9A8CC6;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.expense-heading h1,
+.expense-list-header h1 {
+    color: #39334B;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.expense-heading > p:last-child,
+.page-description {
+    color: #89899B;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Form */
+
+.expense-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #39334B;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.optional {
+    color: #9993A5;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #E9E5F0;
+    border-radius: 12px;
+    outline: none;
+    background: #FFFFFF;
+    color: #39334B;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #A78BFA;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+}
+
+.amount-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 15px;
+    border: 1px solid #E9E5F0;
+    border-radius: 12px;
+}
+
+.amount-input:focus-within {
+    border-color: #A78BFA;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+}
+
+.amount-input span {
+    color: #8B78D8;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.amount-input input {
+    border: none;
+    box-shadow: none;
+    padding: 14px 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.amount-input input:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.save-expense-button,
+.add-expense-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 14px 21px;
+    border: none;
+    border-radius: 12px;
+    background: #A78BFA;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.save-expense-button:hover,
+.add-expense-button:hover {
+    background: #9273E8;
+    transform: translateY(-2px);
+}
+
+.cancel-link {
+    text-align: center;
+    color: #8B78D8;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================
+   EXPENSE LIST HEADER
+========================= */
+
+.expense-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 32px;
+}
+
+.expense-list-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.expense-list-header h1 span {
+    color: #F3A9C0;
+    font-size: 22px;
+}
+
+.expense-list-header .add-expense-button {
+    flex-shrink: 0;
+    box-shadow: 0 6px 15px rgba(167, 139, 250, 0.18);
+}
+
+/* =========================
+   EXPENSE HISTORY CARD
+========================= */
+
+.expense-table-card {
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #EEEEF4;
+    border-radius: 22px;
+    box-shadow: 0 10px 35px rgba(70, 55, 110, 0.05);
+}
+
+.expense-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 25px 28px;
+    border-bottom: 1px solid #F0EDF5;
+}
+
+.expense-card-header h2 {
+    margin-bottom: 5px;
+    color: #39334B;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.expense-card-header p {
+    color: #9894A5;
+    font-size: 12px;
+}
+
+.expense-count {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #F0EBFF;
+    color: #8069C2;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Table */
+
+.expense-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.expense-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.expense-table th {
+    padding: 17px 22px;
+    background: #FAF9FD;
+    color: #89869A;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.expense-table td {
+    padding: 19px 22px;
+    border-bottom: 1px solid #F1EFF5;
+    color: #686477;
+    font-size: 13px;
+}
+
+.expense-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.expense-table tbody tr:hover {
+    background: #FCFBFF;
+}
+
+.expense-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.expense-date {
+    color: #89869A !important;
+    font-weight: 600;
+}
+
+.expense-description {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.category-tag {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #F0EBFF;
+    color: #8069C2;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.expense-amount {
+    color: #39334B !important;
+    font-size: 14px !important;
+    font-weight: 800;
+}
+
+/* =========================
+   EXPENSE ACTIONS
+========================= */
+
+.expense-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.edit-expense-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border-radius: 9px;
+    background: #F0EBFF;
+    color: #765DC0;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    transition: background 0.2s ease;
+}
+
+.edit-expense-button:hover {
+    background: #E4DCFF;
+}
+
+.delete-expense-button {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 9px;
+    background: #FFF0F0;
+    color: #C15B69;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.delete-expense-button:hover {
+    background: #FFE0E3;
+}
+
+.expense-actions form {
+    margin: 0;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-expenses {
+    padding: 65px 25px;
+    text-align: center;
+}
+
+.empty-expense-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin-bottom: 18px;
+    border-radius: 24px;
+    background: #FFF0F5;
+    font-size: 35px;
+}
+
+.empty-expenses h2 {
+    margin-bottom: 10px;
+    color: #39334B;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.empty-expenses p {
+    max-width: 350px;
+    margin: 0 auto 24px;
+    color: #89899B;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================
+   MESSAGES
+========================= */
+
+.expense-messages {
+    margin-bottom: 20px;
+}
+
+.alert {
+    padding: 13px 16px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.alert-success {
+    background: #E8F8F0;
+    color: #287A55;
+}
+
+.alert-danger {
+    background: #FFF0F0;
+    color: #B94A4A;
+}
+
+.alert-warning {
+    background: #FFF7E5;
+    color: #987020;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.expense-footer {
+    margin-top: 35px;
+    padding: 20px 0;
+    color: #AAA6B5;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 800px) {
+    .expense-list-container {
+        margin: 30px auto;
+    }
+
+    .expense-table th,
+    .expense-table td {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 650px) {
+    .expense-container,
+    .expense-list-container {
+        margin: 20px auto;
+        padding: 0 16px;
+    }
+
+    .expense-card {
+        padding: 25px 20px;
+    }
+
+    .expense-heading h1,
+    .expense-list-header h1 {
+        font-size: 25px;
+    }
+
+    .expense-list-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .expense-list-header .add-expense-button {
+        width: 100%;
+    }
+
+    .expense-card-header {
+        padding: 20px;
+    }
+
+    .expense-table {
+        min-width: 750px;
+    }
+
+    .expense-actions {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .empty-expenses {
+        padding: 50px 20px;
+    }
+
+    .expense-footer {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .expense-list-header h1 {
+        font-size: 23px;
+    }
+
+    .expense-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* =========================
+   ADD EXPENSE FORM FINISHING
+========================= */
+
+.field-hint {
+    color: #9993A5;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.expense-form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.expense-form-actions .save-expense-button {
+    width: 100%;
+    min-height: 49px;
+    font-size: 14px;
+}
+
+.expense-form-actions .cancel-link {
+    display: block;
+    padding: 5px;
+}
+
+.expense-form-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 15px;
+    border-radius: 13px;
+    background: #FFF7FA;
+}
+
+.expense-form-note span {
+    font-size: 22px;
+}
+
+.expense-form-note p {
+    color: #91889C;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+    .expense-form-note {
+        margin-top: 22px;
+    }
+}
