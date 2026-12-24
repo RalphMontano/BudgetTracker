@@ -12,6 +12,8 @@ from flask import (
 )
 
 from flask_login import login_user, logout_user, login_required
+from sqlalchemy import or_
+from sqlalchemy.exc import IntegrityError
 
 from extensions import db, limiter
 from models.user import User
@@ -23,7 +25,7 @@ auth_bp = Blueprint("auth", __name__, url_prefix="/auth")
 # Check password requirements
 def validate_password(password):
 
-    if len(password) < 8 or len(password) > 10:
+    if len(password) < 12 or len(password) > 128:
         return False
 
     if not re.search(r"[A-Z]", password):
@@ -39,6 +41,14 @@ def validate_password(password):
         return False
 
     return True
+
+
+# Basic email format validation
+def validate_email(email):
+
+    pattern = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+
+    return bool(re.fullmatch(pattern, email))
 
 
 # User registration
@@ -64,9 +74,13 @@ def register():
             flash("Email must not exceed 120 characters.", "danger")
             return redirect(url_for("auth.register"))
 
+        if not validate_email(email):
+            flash("Please enter a valid email address.", "danger")
+            return redirect(url_for("auth.register"))
+
         if not validate_password(password):
             flash(
-                "Password must contain 8–10 characters, "
+                "Password must contain 12–128 characters, "
                 "an uppercase letter, a lowercase letter, "
                 "a number, and a special character.",
                 "danger"
@@ -78,7 +92,7 @@ def register():
             return redirect(url_for("auth.register"))
 
         existing_user = User.query.filter(
-            db.or_(
+            or_(
                 User.username == username,
                 User.email == email
             )
@@ -95,8 +109,23 @@ def register():
 
         new_user.set_password(password)
 
-        db.session.add(new_user)
-        db.session.commit()
+        try:
+            db.session.add(new_user)
+            db.session.commit()
+
+        except IntegrityError:
+            db.session.rollback()
+
+            flash(
+                "Username or email is already registered.",
+                "danger"
+            )
+
+            return redirect(url_for("auth.register"))
+
+        except Exception:
+            db.session.rollback()
+            raise
 
         flash("Account created successfully! Please log in.", "success")
 
@@ -109,6 +138,7 @@ def register():
 @auth_bp.route("/login", methods=["GET", "POST"])
 @limiter.limit("5 per minute", methods=["POST"])
 def login():
+
     if request.method == "POST":
 
         username = request.form.get("username", "").strip()
@@ -118,9 +148,12 @@ def login():
 
         if user and user.check_password(password):
 
+            # Clear the previous session before login.
+            session.clear()
+
             login_user(user)
 
-            # Apply the two-hour session lifetime
+            # Apply the two-hour session lifetime.
             session.permanent = True
 
             flash("Welcome back!", "success")
@@ -138,6 +171,8 @@ def login():
 def logout():
 
     logout_user()
+
+    session.clear()
 
     flash("You have been logged out.", "success")
 

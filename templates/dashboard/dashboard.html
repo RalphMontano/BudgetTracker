@@ -160,6 +160,109 @@
         </section>
 
 
+        <!-- Budget Alert Banners -->
+        {% if monthly_alert or weekly_alert %}
+
+            <section class="budget-alert-section"
+                     aria-label="Budget notifications"
+                     aria-live="polite">
+
+                {% if monthly_alert %}
+
+                    <div class="budget-alert alert-{{ monthly_alert.level }}"
+                         role="alert">
+
+                        <div class="alert-icon">
+
+                            {% if monthly_alert.level == "danger" %}
+                                !
+                            {% elif monthly_alert.level == "warning" %}
+                                ⚠
+                            {% else %}
+                                ✦
+                            {% endif %}
+
+                        </div>
+
+                        <div class="alert-content">
+
+                            <div class="alert-heading">
+                                <strong>{{ monthly_alert.title }}</strong>
+                                <span class="alert-period">MONTHLY</span>
+                            </div>
+
+                            <p>{{ monthly_alert.message }}</p>
+
+                            <small>
+                                Monthly spending:
+                                ₱{{ "{:,.2f}".format(monthly_spent) }}
+                                of
+                                ₱{{ "{:,.2f}".format(user.monthly_budget) }}
+                            </small>
+
+                        </div>
+
+                        <button type="button"
+                                class="alert-dismiss"
+                                aria-label="Dismiss monthly budget alert">
+                            ×
+                        </button>
+
+                    </div>
+
+                {% endif %}
+
+
+                {% if weekly_alert %}
+
+                    <div class="budget-alert alert-{{ weekly_alert.level }}"
+                         role="alert">
+
+                        <div class="alert-icon">
+
+                            {% if weekly_alert.level == "danger" %}
+                                !
+                            {% elif weekly_alert.level == "warning" %}
+                                ⚠
+                            {% else %}
+                                ✦
+                            {% endif %}
+
+                        </div>
+
+                        <div class="alert-content">
+
+                            <div class="alert-heading">
+                                <strong>{{ weekly_alert.title }}</strong>
+                                <span class="alert-period">WEEKLY</span>
+                            </div>
+
+                            <p>{{ weekly_alert.message }}</p>
+
+                            <small>
+                                Weekly spending:
+                                ₱{{ "{:,.2f}".format(weekly_spent) }}
+                                of
+                                ₱{{ "{:,.2f}".format(user.weekly_budget) }}
+                            </small>
+
+                        </div>
+
+                        <button type="button"
+                                class="alert-dismiss"
+                                aria-label="Dismiss weekly budget alert">
+                            ×
+                        </button>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        {% endif %}
+
+
         <!-- Budget Overview -->
         <section class="dashboard-section">
 
@@ -493,10 +596,11 @@
 </div>
 
 
-<!-- Progress Bar Animation -->
+<!-- Dashboard Scripts -->
 <script>
     document.addEventListener("DOMContentLoaded", function () {
 
+        // Animate progress bars
         const progressBars = document.querySelectorAll("[data-progress]");
 
         progressBars.forEach(function (bar) {
@@ -510,6 +614,24 @@
 
             requestAnimationFrame(function () {
                 bar.style.width = safePercentage + "%";
+            });
+
+        });
+
+
+        // Dismiss individual budget alerts
+        const dismissButtons = document.querySelectorAll(".alert-dismiss");
+
+        dismissButtons.forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                const alert = button.closest(".budget-alert");
+
+                if (alert) {
+                    alert.remove();
+                }
+
             });
 
         });

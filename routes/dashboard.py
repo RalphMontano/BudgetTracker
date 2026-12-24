@@ -1,4 +1,3 @@
-
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -15,6 +14,50 @@ dashboard_bp = Blueprint(
     __name__,
     url_prefix="/dashboard"
 )
+
+
+# Create a budget alert based on spending percentage
+def create_budget_alert(spent, budget, period):
+
+    if budget <= 0:
+        return None
+
+    percentage = float(spent / budget * 100)
+
+    if percentage >= 100:
+
+        if percentage > 100:
+            title = f"You've exceeded your {period} budget!"
+        else:
+            title = f"You've reached 100% of your {period} budget!"
+
+        message = "You've used your entire budget. Be careful with additional spending."
+
+        level = "danger"
+
+    elif percentage >= 90:
+
+        title = f"You've used {percentage:.0f}% of your {period} budget!"
+        message = "You're almost at your budget limit. Keep an eye on your spending."
+
+        level = "warning"
+
+    elif percentage >= 80:
+
+        title = f"You've used {percentage:.0f}% of your {period} budget!"
+        message = "Keep an eye on your spending. You're approaching your budget limit."
+
+        level = "caution"
+
+    else:
+        return None
+
+    return {
+        "title": title,
+        "message": message,
+        "level": level,
+        "percentage": percentage
+    }
 
 
 @dashboard_bp.route("/")
@@ -63,7 +106,7 @@ def index():
     monthly_remaining = monthly_budget - monthly_spent
     weekly_remaining = weekly_budget - weekly_spent
 
-    # Calculate monthly progress percentages
+    # Calculate budget progress
     monthly_progress = 0
     weekly_progress = 0
 
@@ -79,6 +122,18 @@ def index():
             100
         )
 
+    # Generate monthly and weekly budget alerts
+    monthly_alert = create_budget_alert(
+        monthly_spent,
+        monthly_budget,
+        "monthly"
+    )
+
+    weekly_alert = create_budget_alert(
+        weekly_spent,
+        weekly_budget,
+        "weekly"
+    )
 
     # Monthly category breakdown
     category_totals = db.session.query(
@@ -107,7 +162,6 @@ def index():
             (category, total, percentage)
         )
 
-
     # Recent expenses
     recent_expenses = Expense.query.filter_by(
         user_id=current_user.id
@@ -125,6 +179,8 @@ def index():
         weekly_remaining=weekly_remaining,
         monthly_progress=monthly_progress,
         weekly_progress=weekly_progress,
+        monthly_alert=monthly_alert,
+        weekly_alert=weekly_alert,
         category_breakdown=category_breakdown,
         recent_expenses=recent_expenses
     )

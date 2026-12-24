@@ -1,3 +1,4 @@
+import os
 
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
@@ -12,6 +13,7 @@ db = SQLAlchemy()
 
 # User login manager
 login_manager = LoginManager()
+
 login_manager.login_view = "auth.login"
 login_manager.login_message = "Please log in to continue."
 login_manager.login_message_category = "warning"
@@ -23,10 +25,15 @@ csrf = CSRFProtect()
 
 
 # Login attempt protection
+# Uses memory storage locally by default.
+# A shared storage service can be configured for production.
 limiter = Limiter(
     key_func=get_remote_address,
     default_limits=[],
-    storage_uri="memory://"
+    storage_uri=os.getenv(
+        "RATELIMIT_STORAGE_URI",
+        "memory://"
+    )
 )
 
 
@@ -35,4 +42,7 @@ limiter = Limiter(
 def load_user(user_id):
     from models.user import User
 
-    return db.session.get(User, int(user_id))
+    try:
+        return db.session.get(User, int(user_id))
+    except (TypeError, ValueError):
+        return None

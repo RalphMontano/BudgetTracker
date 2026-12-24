@@ -1,3 +1,6 @@
+
+import os
+
 from flask import Flask, redirect, url_for, render_template
 from flask_login import current_user
 
@@ -36,43 +39,30 @@ app.register_blueprint(budgets_bp)
 app.register_blueprint(expenses_bp)
 
 
-# Create database tables
-with app.app_context():
-    db.create_all()
-
 # Too many requests error
 @app.errorhandler(429)
 def too_many_requests(error):
-
     return render_template("429.html"), 429
+
 
 # Page not found error
 @app.errorhandler(404)
 def page_not_found(error):
-
     return render_template("404.html"), 404
+
 
 # Access forbidden error
 @app.errorhandler(403)
 def access_forbidden(error):
-
     return render_template("403.html"), 403
+
 
 # Internal server error
 @app.errorhandler(500)
 def internal_server_error(error):
-
     db.session.rollback()
-
     return render_template("500.html"), 500
 
-# Temporary 500 test route
-@app.route("/test-500")
-def test_500():
-
-    from flask import abort
-
-    abort(500)
 
 # Homepage
 @app.route("/")
@@ -85,4 +75,5 @@ def home():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    debug_mode = os.getenv("FLASK_DEBUG", "False").lower() == "true"
+    app.run(debug=debug_mode)
